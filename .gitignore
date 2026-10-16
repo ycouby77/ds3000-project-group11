@@ -1,0 +1,20 @@
+# Raw data (too large / licensed): keep only the README
+data/*
+!data/README.md
+
+# Credentials: never commit these
+kaggle.json
+.env
+
+# Python / Jupyter caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
