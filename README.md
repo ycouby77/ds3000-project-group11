@@ -13,11 +13,15 @@ Source: https://www.kaggle.com/datasets/pes12017000148/food-ingredients-and-reci
 Raw data is NOT committed. See `data/README.md` for download and placement.
 
 ## Setup
+Python 3.11 to 3.13.
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 ```
+If the repo lives inside OneDrive (or another deep path on Windows), create the venv outside it instead,
+e.g. `python -m venv %USERPROFILE%\.venvs\ds3000`. OneDrive syncing makes installs very slow and the deep
+path can exceed the Windows 260-character limit. Then select that interpreter as the notebook kernel in VS Code.
 
 ## Run order
 1. Download the data into `data/` (see `data/README.md`).

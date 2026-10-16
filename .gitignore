@@ -4,6 +4,7 @@ data/*
 
 # Credentials: never commit these
 kaggle.json
+access_token
 .env
 
 # Python / Jupyter caches

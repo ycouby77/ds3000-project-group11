@@ -4,7 +4,7 @@ matplotlib>=3.8,<4
 seaborn>=0.13,<1
 scikit-learn>=1.4,<2
 pillow>=10,<12
-jupyter>=1.0
+ipykernel>=6.29  # notebook kernel for VS Code (full `jupyter` hits Windows long-path limit under OneDrive)
 kaggle>=1.6
 # Added later in the term (Stage 2/3), uncomment when needed:
 # xgboost>=2.0,<3
