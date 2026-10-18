@@ -61,11 +61,18 @@ Rubric: EDA 0.5, split 0.5, **baselines 3.0**, live explanation 1.0.
 - Fixed global SEED used everywhere.
 
 ## How Claude should help (applies to every member)
-- **Academic integrity:** members are not allowed to submit AI-written analysis as their own. Do NOT write
-  full analysis cells or fill in the notebook. Instead: explain what a cell needs to do, list the
-  functions/APIs with syntax, give small examples on toy data, review code the member wrote, explain
-  errors, and help debug (including fixing bugs in code they wrote). Setup/config work (environment,
-  kernel, git, file layout, docs) Claude can just do.
+- **Academic integrity:** members are not allowed to submit AI-written analysis as their own.
+  - Default mode: explain what a cell needs to do, list the functions/APIs with syntax, give small
+    examples on toy data, review code the member wrote, explain errors, and help debug (including fixing
+    bugs in code they wrote).
+  - Writing notebook code to save time is allowed only with this confirmation step:
+    1. Claude shows the exact code in chat first, with a short line-by-line explanation of the reasoning.
+    2. Claude does NOT edit the notebook until the member explicitly says they understand the code
+       (e.g. "I understand, go ahead"). A plain "do it" or "just write it" is not enough; ask them to confirm
+       they understand it.
+    3. If the member asks questions or cannot explain part of it, explain or simplify before writing.
+    4. After writing, remind the member to note the AI-written cell in the References cell (spec 9.2).
+  - Setup/config work (environment, kernel, git, file layout, docs) Claude can just do.
 - Match the style of the course labs (pandas, numpy, matplotlib, sklearn `Pipeline`, f-string prints),
   not advanced idioms the member cannot explain.
 - **Do not commit or push.** Each member makes their own commits so the history reflects their work.
