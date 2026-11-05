@@ -10,10 +10,9 @@ Full spec: `Project_Information_2026.pdf` (on OWL, not in the repo). Ask the mem
   Kaggle: https://www.kaggle.com/datasets/pes12017000148/food-ingredients-and-recipe-dataset-with-images
   Columns: Title, Ingredients, Instructions, Image_Name, Cleaned_Ingredients. Plus a folder of food images.
   Exact local layout is in `data/README.md` (images are in `data/Food Images/Food Images/`).
-- **There is no target column.** The group has not decided the target yet. Leading idea: derive a dish
-  category (e.g. dessert / main / salad-side / soup / drink) from `Title` with keyword rules, then predict
-  it from the image and/or `Cleaned_Ingredients`. Do not assume this is final. Do not start target-dependent
-  sections until the group confirms the target.
+- **Target (confirmed in Stage 1):** `category` (drink / soup / salad / main / dessert), derived from `Title`
+  with keyword rules (Section 3). "other" rows are dropped. Features: TF-IDF of `Cleaned_Ingredients`.
+  `Title` is never a feature (leakage). Primary metric: validation macro F1.
 
 ## Environment notes
 - Python 3.11 to 3.13. Dependencies in `requirements.txt` (uses `ipykernel`, not the full `jupyter` package).
@@ -22,19 +21,24 @@ Full spec: `Project_Information_2026.pdf` (on OWL, not in the repo). Ask the mem
   260-character path limit.
 - The notebook runs from the repo folder, so paths are relative to it (`data/...`).
 
-## Current status (Oct 16, 2026)
-- Group started ~4 weeks behind. **Stage 1 demo is Oct 22, 2026 (Lab 5).**
-- Section 0 (setup) and Section 1 (load) are written; Section 1 has a small TODO left.
-- Section 2 (audit) is partly written; remaining steps are TODO comments in the notebook.
-- Sections 3 onward are not started.
+## Current status (Nov 5, 2026)
+- Stage 1 (Sections 0-11) is done. Best baseline: Linear SVM, val macro F1 0.819 (dummy 0.122).
+- **Stage 2 demo is Nov 12, 2026 (Lab 8).** Sections 12-19 are TODO scaffolding in the notebook:
+  12 protocol (fix HPO space/budget/stopping rule BEFORE results), 13 trees (DT/RF/XGBoost), 14 MLP + learning
+  curves, 15 HPO on validation only, 16 comparison table, 17 selection + checkpoint + smoke test, 18 label-noise check.
+- Test set stays untouched until Stage 3, even though the Lab 8 row in the spec mentions it (confirm with TA).
 
 ## Ownership (commits are graded per person)
 | Sections | Owner |
 |---|---|
 | 0 Setup, 1 Load, 2 Audit | Yacoub |
-| 3 Target, 4 EDA, 5 Cleaning | TBD |
+| 3 Target, 4 EDA, 5 Cleaning | Kareem |
 | 6 Split, 7 Preprocessing | TBD |
 | 8 Metrics, 9 Baselines, 10 Comparison | TBD |
+| 12 Protocol, 15 HPO | TBD |
+| 13 Tree models | TBD |
+| 14 MLP | TBD |
+| 16 Comparison, 17 Selection/checkpoint, 18 Label check | TBD |
 Known GitHub usernames: kaljazai. Update this table as roles are agreed.
 
 ## Stage 1 deliverables (5% of grade)
