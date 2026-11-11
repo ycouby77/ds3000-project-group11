@@ -1,0 +1,15 @@
+{
+  "model": "Logistic Regression",
+  "best_params": {
+    "C": 10,
+    "class_weight": null
+  },
+  "seed": 42,
+  "tfidf": {
+    "max_features": 5000,
+    "min_df": 2
+  },
+  "trained_on": "train only (60% split, Section 6)",
+  "val_macro_f1": 0.8208,
+  "sklearn_version": "1.9.1"
+}
