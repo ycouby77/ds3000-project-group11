@@ -21,12 +21,16 @@ Full spec: `Project_Information_2026.pdf` (on OWL, not in the repo). Ask the mem
   260-character path limit.
 - The notebook runs from the repo folder, so paths are relative to it (`data/...`).
 
-## Current status (Nov 5, 2026)
-- Stage 1 (Sections 0-11) is done. Best baseline: Linear SVM, val macro F1 0.819 (dummy 0.122).
-- **Stage 2 demo is Nov 12, 2026 (Lab 8).** Sections 12-19 are TODO scaffolding in the notebook:
-  12 protocol (fix HPO space/budget/stopping rule BEFORE results), 13 trees (DT/RF/XGBoost), 14 MLP + learning
-  curves, 15 HPO on validation only, 16 comparison table, 17 selection + checkpoint + smoke test, 18 label-noise check.
-- Test set stays untouched until Stage 3, even though the Lab 8 row in the spec mentions it (confirm with TA).
+## Current status (Nov 25, 2026)
+- Stage 1 (Sections 0-11) done. Best baseline: Linear SVM, val macro F1 0.819 (dummy 0.122).
+- Stage 2 (Sections 12-19) done. Finalist: Logistic Regression (C=10), val macro F1 0.821, saved in
+  `artifacts/final_model.joblib` + `final_config.json` (trained on train only).
+- **Stage 3 demo is Dec 3, 2026 (Lab 11). Final submission Dec 9.** Sections 20-27 are TODO scaffolding:
+  20 protocol (fix test-set use BEFORE touching it), 21 one-time test evaluation + bootstrap CI + confusion matrix,
+  22 error analysis, 23 LR coefficient interpretation, 24 robustness slices, 25 optional image extension,
+  26 limitations/ethics/reproducibility, 27 final conclusion.
+- The test set is scored ONCE with the saved checkpoint. No retraining or model changes after seeing test scores.
+- Scaffold was written without the spec PDF: check it against the Stage 3 / final-report rubric.
 
 ## Ownership (commits are graded per person)
 | Sections | Owner |
@@ -39,6 +43,10 @@ Full spec: `Project_Information_2026.pdf` (on OWL, not in the repo). Ask the mem
 | 13 Tree models | TBD |
 | 14 MLP | TBD |
 | 16 Comparison, 17 Selection/checkpoint, 18 Label check | TBD |
+| 20 Protocol, 21 Test evaluation | TBD |
+| 22 Error analysis, 23 Interpretation | TBD |
+| 24 Robustness, 25 Image extension (optional) | TBD |
+| 26 Limitations/ethics, 27 Conclusion, README | TBD |
 Known GitHub usernames: kaljazai. Update this table as roles are agreed.
 
 ## Stage 1 deliverables (5% of grade)
