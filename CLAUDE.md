@@ -21,16 +21,15 @@ Full spec: `Project_Information_2026.pdf` (on OWL, not in the repo). Ask the mem
   260-character path limit.
 - The notebook runs from the repo folder, so paths are relative to it (`data/...`).
 
-## Current status (Nov 25, 2026)
-- Stage 1 (Sections 0-11) done. Best baseline: Linear SVM, val macro F1 0.819 (dummy 0.122).
-- Stage 2 (Sections 12-19) done. Finalist: Logistic Regression (C=10), val macro F1 0.821, saved in
-  `artifacts/final_model.joblib` + `final_config.json` (trained on train only).
-- **Stage 3 demo is Dec 3, 2026 (Lab 11). Final submission Dec 9.** Sections 20-27 are TODO scaffolding:
-  20 protocol (fix test-set use BEFORE touching it), 21 one-time test evaluation + bootstrap CI + confusion matrix,
-  22 error analysis, 23 LR coefficient interpretation, 24 robustness slices, 25 optional image extension,
-  26 limitations/ethics/reproducibility, 27 final conclusion.
-- The test set is scored ONCE with the saved checkpoint. No retraining or model changes after seeing test scores.
-- Scaffold was written without the spec PDF: check it against the Stage 3 / final-report rubric.
+## Current status (Nov 29, 2026)
+- Stages 1-3 (Sections 0-27) are done: code, outputs and notes. Finalist: Logistic Regression (C=10),
+  test macro F1 0.783 (95% CI 0.753-0.812). CNN on images (Section 25) saved in `artifacts/cnn_model.keras`
+  and loaded on later runs (delete the file to retrain, about 1 min).
+- **Stage 3 demo Dec 3 (Lab 11). Final repo + 4-page report due Dec 9.**
+- Remaining TODOs (search the notebook and README for "TODO"): contribution log rows (every member),
+  References (library list, Assignment 3 citation, AI disclosures), and the final Restart & Run All
+  (record the runtime in Section 26 and README, then the commit hashes in README).
+- The test set has been used once (Section 21). Do not change any model or setting based on test results.
 
 ## Ownership (commits are graded per person)
 | Sections | Owner |

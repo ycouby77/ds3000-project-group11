@@ -1,10 +1,12 @@
 # DS3000 Course Project: Group 11 (Section 4)
 
 ## Problem
-TODO: one or two sentences. What are we predicting, from what inputs, and why it matters.
+Predict a recipe's dish category (dessert, drink, main, salad or soup) from its ingredient list. Recipe sites and meal-planning apps receive many recipes without consistent categories, so automatic tagging saves manual work.
 
-**Target:** TODO (exact definition, how it is derived, number of classes)
-**Task type:** TODO (classification / regression)
+**Target:** `category`, derived from the recipe `Title` with keyword rules (notebook Section 3, e.g. "soup"/"stew" -> soup, "chicken"/"beef" -> main). Recipes whose title matches no keyword are dropped. 5 classes. The title is never used as a feature (it defines the label).
+**Task type:** multi-class classification. Primary metric: macro F1 (classes are imbalanced: main 44%, drink 4%).
+
+**Final result:** Logistic Regression on TF-IDF ingredient features, test macro F1 **0.783** (95% CI 0.753 to 0.812) vs 0.122 for the majority-class baseline.
 
 ## Dataset
 Food Ingredients and Recipes Dataset with Images (Epicurious), dataset #30 in the course pool.
@@ -13,7 +15,7 @@ Source: https://www.kaggle.com/datasets/pes12017000148/food-ingredients-and-reci
 Raw data is NOT committed. See `data/README.md` for download and placement.
 
 ## Setup
-Python 3.11 to 3.13.
+Python 3.11 to 3.13 (TensorFlow, used for the CNN, does not support newer versions yet).
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
@@ -25,31 +27,35 @@ path can exceed the Windows 260-character limit. Then select that interpreter as
 
 ## Run order
 1. Download the data into `data/` (see `data/README.md`).
-2. Open `DS3000_Project_Group11.ipynb`.
+2. Open `DS3000_Project_Group11.ipynb` and select the venv kernel.
 3. Kernel > Restart & Run All.
 
-Expected runtime: TODO (fill in after the first full run)
+Expected runtime: TODO (final run) ___ minutes on a laptop CPU. The slow cells are the image check (2e, 1-3 min) and the
+hyperparameter search (Section 15, about 20 min). The CNN (25c) loads `artifacts/cnn_model.keras` if it exists;
+delete that file to retrain it (about 1 min: 47 s on our laptop CPU).
 
 ## Repository layout
 | Path | Contents |
 |---|---|
-| `DS3000_Project_Group11.ipynb` | The single authoritative notebook |
+| `DS3000_Project_Group11.ipynb` | The single authoritative notebook (all code, figures and tables) |
 | `requirements.txt` | Dependencies |
 | `data/README.md` | Data download instructions |
-| `artifacts/` | Frozen split indices, small checkpoints (if size allows) |
+| `artifacts/train_idx.npy`, `val_idx.npy`, `test_idx.npy` | Frozen 60/20/20 split (row indices) |
+| `artifacts/final_model.joblib`, `final_config.json` | Selected model (TF-IDF + Logistic Regression) and its settings |
+| `artifacts/cnn_model.keras`, `cnn_config.json`, `cnn_history.csv` | Trained CNN on the food images, its settings and learning curves |
 
 ## Demo checkpoints
 | Stage | Date | Commit hash |
 |---|---|---|
-| Stage 1 | Oct 22, 2026 | TODO |
-| Stage 2 | Nov 12, 2026 | TODO |
-| Stage 3 | Dec 3, 2026 | TODO |
-| Final submission | Dec 9, 2026 | TODO |
+| Stage 1 | Oct 22, 2026 | 507728b |
+| Stage 2 | Nov 12, 2026 | 64c370a |
+| Stage 3 | Dec 3, 2026 | TODO (hash of the final pre-demo commit) |
+| Final submission | Dec 9, 2026 | TODO (hash of the final submitted commit) |
 
 ## Group members
 | Name | GitHub |
 |---|---|
-| Yacoub | TODO |
-| TODO | kaljazai |
-| TODO | TODO |
-| TODO | TODO |
+| Yacoub | ycouby77 |
+| Kareem | kaljazai |
+| Ahnaf | ahnafmorshed |
+| Wahab | wsattar3 |

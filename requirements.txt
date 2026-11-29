@@ -7,5 +7,4 @@ pillow>=10,<12
 ipykernel>=6.29  # notebook kernel for VS Code (full `jupyter` hits Windows long-path limit under OneDrive)
 kaggle>=1.6
 xgboost>=2.0,<4  # Stage 2 tree model
-# Added later in the term (Stage 3), uncomment when needed:
-# torch>=2.2
+tensorflow>=2.18,<3  # Stage 3 CNN on the food images (Keras, as in Lab 9 / Assignment 3)
