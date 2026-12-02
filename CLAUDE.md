@@ -21,32 +21,29 @@ Full spec: `Project_Information_2026.pdf` (on OWL, not in the repo). Ask the mem
   260-character path limit.
 - The notebook runs from the repo folder, so paths are relative to it (`data/...`).
 
-## Current status (Nov 29, 2026)
-- Stages 1-3 (Sections 0-27) are done: code, outputs and notes. Finalist: Logistic Regression (C=10),
+## Current status (Dec 1, 2026)
+- Stages 1-3 code, outputs and notes are done (Sections 0-28). Finalist: Logistic Regression (C=10),
   test macro F1 0.783 (95% CI 0.753-0.812). CNN on images (Section 25) saved in `artifacts/cnn_model.keras`
   and loaded on later runs (delete the file to retrain, about 1 min).
-- **Stage 3 demo Dec 3 (Lab 11). Final repo + 4-page report due Dec 9.**
-- Remaining TODOs (search the notebook and README for "TODO"): contribution log rows (every member),
-  References (library list, Assignment 3 citation, AI disclosures), and the final Restart & Run All
-  (record the runtime in Section 26 and README, then the commit hashes in README).
+- Section 26 (TruncatedSVD + KMeans clustering, train only) added Dec 1 for the rubric's "clustering where
+  applicable". Old 26 Limitations is now 27, old 27 Conclusion is now 28. 
+- **Stage 3 demo Dec 3 (Lab 11) is the FULL project presentation (spec 6.1), not just Stage 3.**
+  Every report figure/table must be shown in the demo (spec 6.2). Final repo + 4-page IEEE report due Dec 9.
+- Demo split: Wahab 0-5, Ahnaf 6-11, Kareem 12-21, Yacoub 22-28.
+- Final Restart & Run All done Dec 1 (3.7 min). Remaining: Dec 9 final commit hash in README, 4-page report.
 - The test set has been used once (Section 21). Do not change any model or setting based on test results.
 
 ## Ownership (commits are graded per person)
-| Sections | Owner |
+| Sections | Owner (from git history) |
 |---|---|
 | 0 Setup, 1 Load, 2 Audit | Yacoub |
 | 3 Target, 4 EDA, 5 Cleaning | Kareem |
-| 6 Split, 7 Preprocessing | TBD |
-| 8 Metrics, 9 Baselines, 10 Comparison | TBD |
-| 12 Protocol, 15 HPO | TBD |
-| 13 Tree models | TBD |
-| 14 MLP | TBD |
-| 16 Comparison, 17 Selection/checkpoint, 18 Label check | TBD |
-| 20 Protocol, 21 Test evaluation | TBD |
-| 22 Error analysis, 23 Interpretation | TBD |
-| 24 Robustness, 25 Image extension (optional) | TBD |
-| 26 Limitations/ethics, 27 Conclusion, README | TBD |
-Known GitHub usernames: kaljazai. Update this table as roles are agreed.
+| 6 Split, 7 Preprocessing, 8 Metrics | Ahnaf |
+| 9 Baselines, 10 Comparison | Wahab |
+| 11 Stage 1 conclusion, 12 Protocol, 13 Tree models | Yacoub |
+| 14 MLP, 15-19 HPO, comparison, selection, label check, Stage 2 conclusion | Kareem |
+| 20-28 Stage 3, README | Yacoub |
+Known GitHub usernames: ycouby77 (Yacoub), kaljazai (Kareem), ahnafmorshed (Ahnaf). Update this table as roles are agreed.
 
 ## Stage 1 deliverables (5% of grade)
 Rubric: EDA 0.5, split 0.5, **baselines 3.0**, live explanation 1.0.

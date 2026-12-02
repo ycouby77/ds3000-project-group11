@@ -19,3 +19,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Course documents (spec, outline, report drafts): not part of the repo
+*.pdf
