@@ -49,7 +49,7 @@ delete that file to retrain it (about 1 min: 47 s on our laptop CPU).
 |---|---|---|
 | Stage 1 | Oct 22, 2026 | 507728b |
 | Stage 2 | Nov 12, 2026 | 64c370a |
-| Stage 3 | Dec 3, 2026 | TODO (hash of the final pre-demo commit) |
+| Stage 3 | Dec 3, 2026 | `90aa9ae5eed7a9faae08b269c204b5ada5d754f5` |
 | Final submission | Dec 9, 2026 | TODO (hash of the final submitted commit) |
 
 ## Group members
