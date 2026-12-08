@@ -30,7 +30,7 @@ path can exceed the Windows 260-character limit. Then select that interpreter as
 2. Open `DS3000_Project_Group11.ipynb` and select the venv kernel.
 3. Kernel > Restart & Run All.
 
-Expected runtime: about 4 minutes on a laptop CPU (3.7 min in the final run). The slowest cells are the image check (2e) and the
+Expected runtime: about 4 minutes on a laptop CPU (3.8 min in the final run). The slowest cells are the image check (2e) and the
 hyperparameter search (Section 15, 36 configurations). The CNN (25c) loads `artifacts/cnn_model.keras` if it exists;
 delete that file to retrain it (about 1 min: 47 s on our laptop CPU).
 

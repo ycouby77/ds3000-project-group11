@@ -22,3 +22,7 @@ Thumbs.db
 
 # Course documents (spec, outline, report drafts): not part of the repo
 *.pdf
+
+# AI-assistant instruction files: local only, not part of the submission
+CLAUDE.md
+.claude/
